@@ -1,9 +1,8 @@
-// ===== EDIT ONLY THESE =====
+
 const ME = {
   github:    "Pawanpankaj",
-  blogRepo:  "YOUR_REPO_NAME",   // public repo whose Issues hold your blog posts
   instagram: "_pawan_kumar_1322",
-  linkedin:  "YOUR_LINKEDIN_ID",
+  linkedin:  "pawan-kumar-safi-17a71b175",
   email:     "pawanpankaj1322@gmail.com"
 };
 
@@ -16,8 +15,7 @@ const links = {
   github: `https://github.com/${ME.github}`,
   instagram: `https://www.instagram.com/${ME.instagram}/`,
   linkedin: `https://www.linkedin.com/in/${ME.linkedin}/`,
-  email: `mailto:${ME.email}`,
-  write: `https://github.com/${ME.github}/${ME.blogRepo}/issues/new?labels=blog`
+  email: `mailto:${ME.email}`
 };
 document.querySelectorAll("[data-link]").forEach(a => {
   a.href = links[a.dataset.link];
