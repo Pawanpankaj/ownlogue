@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Hands-on experience with AWS VPC Peering, built from scratch">
+<title>AWS VPC Peering from Scratch | Pawan Kumar Safi</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+article{max-width:760px;padding:50px 0 70px}
+article h1{font-size:clamp(30px,5vw,44px)}
+article h2{margin:36px 0 12px;font-size:24px;color:var(--accent)}
+article p,article ul{margin-bottom:14px;color:var(--muted)}
+article ul{padding-left:22px}
+article blockquote{border-left:3px solid var(--accent);background:var(--panel);padding:14px 18px;margin:18px 0;border-radius:0 10px 10px 0}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="container">
+  <a href="../index.html" class="logo">PAWAN<span>.</span></a>
+  <a href="../index.html#blog">← Back to portfolio</a>
+</nav>
+</header>
+
+<main>
+<article class="container">
+  <div class="eyebrow">AWS Networking | Hands-on</div>
+  <h1>🚀 Learning AWS Networking by Building Everything from Scratch – My Hands-on Experience with VPC Peering!</h1>
+  <p>By Pawan Kumar Safi</p>
+
+  <p>Today, I spent time getting hands-on with one of the important concepts in AWS Networking: VPC Peering.</p>
+  <p>But before jumping into VPC Peering, I decided to follow a different approach.</p>
+  <blockquote>💡 My first step was to delete the Default VPCs from my personal AWS learning environment.</blockquote>
+  <p>Why?</p>
+  <p>Because I wanted to understand AWS networking from the ground up rather than relying on pre-configured networking resources.</p>
+  <p>I believe that when you're learning networking, building everything yourself helps you understand what each component actually does and why it is required.</p>
+  <p>So, I started building my networking infrastructure from scratch.</p>
+
+  <h2>🏗️ Step 1: Building Two Custom VPCs</h2>
+  <p>I created two separate custom VPCs:</p>
+  <ul>
+    <li>🔹 <strong>Test VPC</strong> – To host my test EC2 instance.</li>
+    <li>🔹 <strong>Production VPC</strong> – To host my production-labelled EC2 instance.</li>
+  </ul>
+  <p>While creating these VPCs, I also made sure that their CIDR blocks did not overlap, as overlapping CIDR ranges would prevent VPC Peering from being established.</p>
+
+  <h2>🌐 Step 2: Configuring the Networking Components</h2>
+  <p>Since I was not using the Default VPC, I had to configure the essential networking components myself.</p>
+  <p>This included:</p>
+  <ul>
+    <li>Creating custom subnets.</li>
+    <li>Creating and attaching Internet Gateways (IGW).</li>
+    <li>Configuring Route Tables.</li>
+    <li>Adding the necessary routes.</li>
+    <li>Configuring network access for my EC2 instances.</li>
+  </ul>
+  <p>After completing the configurations, I successfully launched two EC2 instances, one in each VPC, and connected to them.</p>
+
+  <h2>🔍 Step 3: The Connectivity Challenge</h2>
+  <p>Now came the interesting part!</p>
+  <p>I logged into the EC2 instance inside the Test VPC and tried to ping the private IP address of the EC2 instance running inside the Production VPC.</p>
+  <blockquote>Result: Request timed out! ❌</blockquote>
+  <p>Both instances were running, but they couldn't communicate with each other using their private IP addresses.</p>
+  <p>This helped me understand an important AWS networking concept:</p>
+  <blockquote>By default, two separate VPCs are isolated from each other.</blockquote>
+
+  <h2>🔗 Step 4: Implementing AWS VPC Peering</h2>
+  <p>To establish private connectivity between these two VPCs, I explored and configured VPC Peering.</p>
+  <p>Here's what I did:</p>
+  <ul>
+    <li>Created a VPC Peering connection between the Test VPC and Production VPC.</li>
+    <li>Accepted the peering request.</li>
+    <li>Updated the Route Table in the Test VPC to route traffic destined for the Production VPC through the Peering Connection.</li>
+    <li>Updated the Route Table in the Production VPC to route traffic destined for the Test VPC through the Peering Connection.</li>
+    <li>Updated the Security Groups of both EC2 instances to allow the required ICMP traffic.</li>
+  </ul>
+  <p>But there was one more thing to verify!</p>
+  <p>Even after establishing the Peering Connection, connectivity would not work without the correct routing and security configurations.</p>
+
+  <h2>✅ Step 5: Testing the Connectivity</h2>
+  <p>After completing the necessary configurations, I tested connectivity again using the private IP address of the other EC2 instance.</p>
+  <blockquote>And finally, successful communication! 🎯</blockquote>
+
+  <h2>📚 Key Takeaways from Today's Hands-on Learning</h2>
+  <p>This exercise helped me understand several important AWS networking concepts:</p>
+  <ul>
+    <li>✅ Custom VPC creation and CIDR planning.</li>
+    <li>✅ Public Subnets and Internet Gateways.</li>
+    <li>✅ Route Tables and routing configurations.</li>
+    <li>✅ VPC isolation and private network communication.</li>
+    <li>✅ VPC Peering connection and its working mechanism.</li>
+    <li>✅ CIDR non-overlapping requirements.</li>
+    <li>✅ Security Group configuration and ICMP traffic.</li>
+    <li>✅ Troubleshooting connectivity between two different VPCs.</li>
+  </ul>
+  <p>My biggest learning today:</p>
+  <blockquote>VPC Peering is not just about connecting two VPCs. It is about understanding how networking components work together to establish private communication between isolated networks.</blockquote>
+  <p>I believe the best way to learn Cloud Networking is not just by reading documentation, but by building infrastructure, facing connectivity issues, troubleshooting them, and understanding the actual reason behind each problem.</p>
+  <p>One more step forward in my AWS Cloud Engineering journey! ☁️🚀</p>
+
+  <div class="tags" data-tags="#AWS,#AWSEC2,#VPC,#VPCPeering,#AWSNetworking,#CloudComputing,#CloudEngineer,#HandsOnLearning,#LearningByDoing"></div>
+</article>
+</main>
+
+<script>
+document.querySelectorAll("[data-tags]").forEach(box =>
+  box.dataset.tags.split(",").forEach(t => {
+    const s = document.createElement("span");
+    s.className = "tag"; s.textContent = t; box.append(s);
+  }));
+</script>
+</body>
+</html>
